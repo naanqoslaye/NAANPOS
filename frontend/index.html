@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAANPOS — Modern Point of Sale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/pos.css" />
+  <link rel="stylesheet" href="/css/views.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand-header">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="naanGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F48C06"/>
+                <stop offset="1" stop-color="#D62828"/>
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="11" fill="url(#naanGrad)"/>
+            <path d="M12 28V16.5C12 12.91 14.91 10 18.5 10H21.5C25.09 10 28 12.91 28 16.5V28" stroke="#FFF8F0" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M15.5 28V18.5C15.5 16.01 17.51 14 20 14C22.49 14 24.5 16.01 24.5 18.5V28" stroke="#FFF8F0" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+            <circle cx="20" cy="21" r="2.2" fill="#FFF8F0"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name" id="sidebar-store-name">NAANPOS</span>
+          <span class="brand-sub" id="sidebar-store-sub">Point of Sale</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" id="nav-menu"></nav>
+
+      <div class="sidebar-footer">
+        <div class="api-pill" id="api-status-pill" title="Backend API status">
+          <span class="status-dot"></span>
+          <span class="api-label">Connecting...</span>
+        </div>
+        <div class="shortcut-bar">
+          <span><kbd>F2</kbd> Search</span>
+          <span><kbd>F4</kbd> Pay</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="page-title">POS Register</h1>
+          <span class="page-subtitle" id="page-subtitle">Fast checkout &amp; live table service</span>
+        </div>
+        <div class="topbar-right">
+          <div class="cashier-chip" title="Active cashier on register">
+            <span class="cashier-avatar" id="cashier-avatar">AR</span>
+            <select id="cashier-select" class="cashier-select" aria-label="Select cashier"></select>
+          </div>
+          <div class="clock-chip mono" id="live-clock">--:--:--</div>
+          <button class="icon-btn" id="theme-toggle-btn" title="Toggle light / dark theme" aria-label="Toggle theme"></button>
+        </div>
+      </header>
+
+      <main class="view-container" id="view-container" role="main"></main>
+    </div>
+  </div>
+
+  <!-- Modal Portal -->
+  <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
+
+  <!-- Printable Receipt Area (shown only during window.print()) -->
+  <div id="print-receipt-root" class="print-only"></div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-root" class="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
