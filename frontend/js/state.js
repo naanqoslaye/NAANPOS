@@ -1,8 +1,8 @@
 /** Reactive global state & calculation utilities for NAANPOS */
 
 export const state = {
-  route: "pos",
-  theme: localStorage.getItem("naanpos_theme") || "dark",
+  route: "analytics",
+  theme: localStorage.getItem("naanpos_theme_v24") || "light",
   apiOnline: false,
 
   // Data from Backend

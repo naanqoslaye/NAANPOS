@@ -1,71 +1,94 @@
-/* NAANPOS Design Tokens & Theme System */
+/* NAANPOS — Glassy Dashboard V24 Design Tokens & Blue/White Glassmorphism */
 
 :root {
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Brand Palette - Saffron Ember */
-  --brand-primary: #E85D04;
-  --brand-primary-hover: #F48C06;
-  --brand-primary-soft: rgba(232, 93, 4, 0.14);
-  --brand-gradient: linear-gradient(135deg, #F48C06 0%, #E85D04 55%, #D62828 100%);
+  /* Signature Electric Azure & Sapphire Blue Accents */
+  --brand-primary: #2563EB;
+  --brand-primary-hover: #1D4ED8;
+  --brand-cyan: #0EA5E9;
+  --brand-indigo: #4F46E5;
+  --brand-primary-soft: rgba(37, 99, 235, 0.12);
+  --brand-gradient: linear-gradient(135deg, #38BDF8 0%, #2563EB 52%, #1D4ED8 100%);
+  --brand-gradient-vivid: linear-gradient(135deg, #60A5FA 0%, #2563EB 48%, #3B82F6 100%);
+  --blue-glow: 0 10px 28px rgba(37, 99, 235, 0.34), 0 0 22px rgba(56, 189, 248, 0.28);
+  --blue-glow-soft: 0 8px 26px rgba(37, 99, 235, 0.14), 0 0 14px rgba(59, 130, 246, 0.12);
 
   /* Semantic Colors */
-  --success: #22C55E;
-  --success-soft: rgba(34, 197, 94, 0.14);
-  --warning: #F59E0B;
-  --warning-soft: rgba(245, 158, 11, 0.16);
-  --danger: #EF4444;
-  --danger-soft: rgba(239, 68, 68, 0.15);
-  --info: #38BDF8;
-  --info-soft: rgba(56, 189, 248, 0.14);
+  --success: #059669;
+  --success-soft: rgba(16, 185, 129, 0.14);
+  --warning: #D97706;
+  --warning-soft: rgba(245, 158, 11, 0.15);
+  --danger: #E11D48;
+  --danger-soft: rgba(244, 63, 94, 0.14);
+  --info: #0284C7;
+  --info-soft: rgba(14, 165, 233, 0.14);
 
-  /* Radii & Shadows */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
+  /* Radii & Motion */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
   --radius-full: 999px;
 
-  --sidebar-width: 224px;
-  --topbar-height: 60px;
-  --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --sidebar-width: 236px;
+  --topbar-height: 66px;
+  --glass-blur: blur(22px) saturate(180%);
+  --transition-fast: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Dark Theme (Default for Glare-Free POS Terminals) */
-[data-theme="dark"] {
-  --bg-app: #0C0F14;
-  --bg-sidebar: #11161F;
-  --bg-surface: #161C27;
-  --bg-surface-2: #1D2533;
-  --bg-surface-hover: #242E3F;
-  --bg-input: #10151E;
-  --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.65);
-}
-
-/* Warm Crisp Light Theme */
+/* Premium Blue & White Glassmorphism (Default) */
 [data-theme="light"] {
-  --bg-app: #F5F3EF;
-  --bg-sidebar: #FFFFFF;
-  --bg-surface: #FFFFFF;
-  --bg-surface-2: #F8F6F2;
-  --bg-surface-hover: #EFECE6;
-  --bg-input: #F3F0EA;
-  --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(15, 23, 42, 0.16);
+  --bg-app: linear-gradient(135deg, #E8F2FF 0%, #F4F8FF 45%, #DCEBFF 100%);
+  --bg-sidebar: rgba(255, 255, 255, 0.66);
+  --bg-surface: rgba(255, 255, 255, 0.72);
+  --bg-surface-2: rgba(241, 247, 255, 0.74);
+  --bg-surface-hover: rgba(255, 255, 255, 0.92);
+  --bg-input: rgba(255, 255, 255, 0.78);
+  --border-subtle: rgba(255, 255, 255, 0.85);
+  --border-glass-edge: rgba(59, 130, 246, 0.18);
+  --border-strong: rgba(37, 99, 235, 0.24);
   --text-primary: #0F172A;
-  --text-secondary: #475569;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --shadow-sm: 0 6px 20px rgba(37, 99, 235, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-md: 0 14px 36px rgba(37, 99, 235, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-lg: 0 28px 68px rgba(15, 23, 42, 0.18), 0 0 36px rgba(59, 130, 246, 0.14);
+  --orb-1-color: rgba(59, 130, 246, 0.34);
+  --orb-2-color: rgba(56, 189, 248, 0.32);
+  --orb-3-color: rgba(99, 102, 241, 0.24);
+  --orb-4-color: rgba(147, 197, 253, 0.42);
+}
+
+/* Midnight Sapphire Glass (Optional Dark Glass Toggle) */
+[data-theme="dark"] {
+  --bg-app: linear-gradient(135deg, #050B18 0%, #0A162E 52%, #071126 100%);
+  --bg-sidebar: rgba(13, 25, 50, 0.62);
+  --bg-surface: rgba(16, 30, 58, 0.62);
+  --bg-surface-2: rgba(23, 42, 78, 0.64);
+  --bg-surface-hover: rgba(30, 56, 102, 0.72);
+  --bg-input: rgba(9, 18, 36, 0.72);
+  --border-subtle: rgba(147, 197, 253, 0.16);
+  --border-glass-edge: rgba(96, 165, 250, 0.22);
+  --border-strong: rgba(96, 165, 250, 0.34);
+  --text-primary: #F0F7FF;
+  --text-secondary: #CBD5E1;
   --text-muted: #94A3B8;
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.09);
-  --shadow-lg: 0 24px 55px rgba(15, 23, 42, 0.18);
+  --brand-primary: #3B82F6;
+  --brand-primary-hover: #60A5FA;
+  --brand-primary-soft: rgba(59, 130, 246, 0.2);
+  --success: #34D399;
+  --warning: #FBBF24;
+  --danger: #FB7185;
+  --shadow-sm: 0 8px 24px rgba(2, 6, 23, 0.38), inset 0 1px 0 rgba(191, 219, 254, 0.14);
+  --shadow-md: 0 16px 40px rgba(2, 6, 23, 0.52), 0 0 24px rgba(37, 99, 235, 0.16), inset 0 1px 0 rgba(191, 219, 254, 0.18);
+  --shadow-lg: 0 28px 72px rgba(2, 6, 23, 0.74), 0 0 40px rgba(59, 130, 246, 0.22);
+  --orb-1-color: rgba(37, 99, 235, 0.36);
+  --orb-2-color: rgba(14, 165, 233, 0.28);
+  --orb-3-color: rgba(79, 70, 229, 0.26);
+  --orb-4-color: rgba(56, 189, 248, 0.2);
 }
 
 *, *::before, *::after {
@@ -81,6 +104,64 @@ html, body {
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
+}
+
+/* Ambient Floating Blue Light Orbs */
+.glass-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glass-ambient .orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(78px);
+  opacity: 0.9;
+  animation: orbFloat 18s ease-in-out infinite alternate;
+}
+
+.glass-ambient .orb-1 {
+  width: 520px;
+  height: 520px;
+  top: -160px;
+  left: -120px;
+  background: var(--orb-1-color);
+}
+
+.glass-ambient .orb-2 {
+  width: 460px;
+  height: 460px;
+  top: -110px;
+  right: -90px;
+  background: var(--orb-2-color);
+  animation-delay: -5s;
+}
+
+.glass-ambient .orb-3 {
+  width: 480px;
+  height: 480px;
+  bottom: -180px;
+  left: 34%;
+  background: var(--orb-3-color);
+  animation-delay: -10s;
+}
+
+.glass-ambient .orb-4 {
+  width: 340px;
+  height: 340px;
+  bottom: 8%;
+  right: 14%;
+  background: var(--orb-4-color);
+  animation-delay: -14s;
+}
+
+@keyframes orbFloat {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(24px, -18px, 0) scale(1.06); }
+  100% { transform: translate3d(-18px, 22px, 0) scale(0.97); }
 }
 
 .mono {
@@ -99,7 +180,7 @@ button {
   background: none;
 }
 
-/* Custom Scrollbar */
+/* Sleek Blue-Tinted Glass Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -108,11 +189,11 @@ button {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
+  background: rgba(59, 130, 246, 0.28);
   border-radius: 99px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+  background: rgba(37, 99, 235, 0.5);
 }
 
 /* Print Styles for Thermal Receipt */
@@ -121,6 +202,9 @@ button {
 }
 
 @media print {
+  .glass-ambient {
+    display: none !important;
+  }
   body * {
     visibility: hidden !important;
   }

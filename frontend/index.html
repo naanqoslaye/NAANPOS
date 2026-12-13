@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NAANPOS — Modern Point of Sale</title>
+  <title>NAANPOS — Glassy POS &amp; Analytics Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -13,27 +13,37 @@
   <link rel="stylesheet" href="/css/views.css" />
 </head>
 <body>
+  <!-- Ambient Glowing Blue Mesh Orbs for Glassmorphism Depth -->
+  <div class="glass-ambient" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+  </div>
+
   <div id="app" class="app-shell">
-    <!-- Left Navigation Rail -->
+    <!-- Floating Glass Navigation Rail -->
     <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
       <div class="brand-header">
         <div class="brand-logo" aria-hidden="true">
           <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="naanGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#F48C06"/>
-                <stop offset="1" stop-color="#D62828"/>
+              <linearGradient id="naanBlueGrad" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38BDF8"/>
+                <stop offset="0.52" stop-color="#2563EB"/>
+                <stop offset="1" stop-color="#1D4ED8"/>
               </linearGradient>
             </defs>
-            <rect width="40" height="40" rx="11" fill="url(#naanGrad)"/>
-            <path d="M12 28V16.5C12 12.91 14.91 10 18.5 10H21.5C25.09 10 28 12.91 28 16.5V28" stroke="#FFF8F0" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M15.5 28V18.5C15.5 16.01 17.51 14 20 14C22.49 14 24.5 16.01 24.5 18.5V28" stroke="#FFF8F0" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
-            <circle cx="20" cy="21" r="2.2" fill="#FFF8F0"/>
+            <rect width="40" height="40" rx="12" fill="url(#naanBlueGrad)"/>
+            <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="11.25" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+            <path d="M12 28V16.5C12 12.91 14.91 10 18.5 10H21.5C25.09 10 28 12.91 28 16.5V28" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M15.5 28V18.5C15.5 16.01 17.51 14 20 14C22.49 14 24.5 16.01 24.5 18.5V28" stroke="#E0F2FE" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+            <circle cx="20" cy="21" r="2.3" fill="#FFFFFF"/>
           </svg>
         </div>
         <div class="brand-text">
           <span class="brand-name" id="sidebar-store-name">NAANPOS</span>
-          <span class="brand-sub" id="sidebar-store-sub">Point of Sale</span>
+          <span class="brand-sub" id="sidebar-store-sub">Glassy POS Suite</span>
         </div>
       </div>
 
@@ -64,7 +74,7 @@
             <select id="cashier-select" class="cashier-select" aria-label="Select cashier"></select>
           </div>
           <div class="clock-chip mono" id="live-clock">--:--:--</div>
-          <button class="icon-btn" id="theme-toggle-btn" title="Toggle light / dark theme" aria-label="Toggle theme"></button>
+          <button class="icon-btn" id="theme-toggle-btn" title="Switch Blue-White Glass / Midnight Glass" aria-label="Toggle glass theme"></button>
         </div>
       </header>
 

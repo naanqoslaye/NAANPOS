@@ -14,13 +14,13 @@ import { renderSettingsView } from "./views/settings.js";
 import { renderTablesView } from "./views/tables.js";
 
 const ROUTES = [
+  { id: "analytics", label: "Dashboard", subtitle: "Glassy V24 executive analytics & live sales telemetry", icon: ICONS.analytics },
   { id: "pos", label: "POS Register", subtitle: "Fast checkout & live table service", icon: ICONS.register },
   { id: "tables", label: "Floor & Tables", subtitle: "Dining room map & table occupancy", icon: ICONS.tables },
   { id: "kds", label: "Kitchen (KDS)", subtitle: "Live kitchen preparation queue", icon: ICONS.kds },
   { id: "orders", label: "Orders", subtitle: "Transaction ledger, receipts & refunds", icon: ICONS.orders },
   { id: "inventory", label: "Menu & Stock", subtitle: "Catalog items, categories & inventory", icon: ICONS.inventory },
   { id: "customers", label: "Customers", subtitle: "Guest CRM & loyalty points", icon: ICONS.customers },
-  { id: "analytics", label: "Analytics", subtitle: "Real-time revenue & product insights", icon: ICONS.analytics },
   { id: "settings", label: "Settings", subtitle: "Store profile, tax, currency & staff", icon: ICONS.settings },
 ];
 
@@ -127,7 +127,7 @@ function renderActiveView() {
       renderCustomersView(container, refreshAllData);
       break;
     case "analytics":
-      renderAnalyticsView(container, refreshAllData);
+      renderAnalyticsView(container, refreshAllData, navigateTo);
       break;
     case "settings":
       renderSettingsView(container, refreshAllData);
@@ -185,7 +185,7 @@ export async function refreshAllData() {
 function bindGlobalEvents() {
   document.getElementById("theme-toggle-btn").addEventListener("click", () => {
     state.theme = state.theme === "dark" ? "light" : "dark";
-    localStorage.setItem("naanpos_theme", state.theme);
+    localStorage.setItem("naanpos_theme_v24", state.theme);
     applyTheme();
   });
 
