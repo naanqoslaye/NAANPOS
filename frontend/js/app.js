@@ -26,18 +26,29 @@ const ROUTES = [
 
 function applyTheme() {
   document.documentElement.setAttribute("data-theme", state.theme);
-  const btn = document.getElementById("theme-toggle-btn");
-  if (btn) btn.innerHTML = state.theme === "dark" ? ICONS.sun : ICONS.moon;
+  const toggleBtn = document.getElementById("theme-switch");
+  if (toggleBtn) {
+    toggleBtn.setAttribute("aria-pressed", state.theme === "night" ? "true" : "false");
+  }
 }
 
 function updateClock() {
-  const el = document.getElementById("live-clock");
-  if (!el) return;
-  el.textContent = new Date().toLocaleTimeString([], {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  });
+  const now = new Date();
+  const timeEl = document.getElementById("live-time");
+  const dateEl = document.getElementById("live-date");
+  if (timeEl) {
+    timeEl.textContent = now.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
+  }
+  if (dateEl) {
+    dateEl.textContent = now.toLocaleDateString([], {
+      month: "short",
+      day: "numeric",
+    });
+  }
 }
 
 function updateBrandingAndCashier() {
@@ -183,9 +194,9 @@ export async function refreshAllData() {
 }
 
 function bindGlobalEvents() {
-  document.getElementById("theme-toggle-btn").addEventListener("click", () => {
-    state.theme = state.theme === "dark" ? "light" : "dark";
-    localStorage.setItem("naanpos_theme_v24", state.theme);
+  document.getElementById("theme-switch").addEventListener("click", () => {
+    state.theme = state.theme === "night" ? "day" : "night";
+    localStorage.setItem("glassy-theme", state.theme);
     applyTheme();
   });
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="night">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -69,12 +69,39 @@
           <span class="page-subtitle" id="page-subtitle">Fast checkout &amp; live table service</span>
         </div>
         <div class="topbar-right">
+          <div class="header-controls">
+            <!-- Live Clock Pill -->
+            <div class="clock-pill" aria-live="polite" title="Live local time and date">
+              <svg class="clock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="12 7 12 12 15.5 14"/>
+              </svg>
+              <span id="live-time" class="time">--:-- --</span>
+              <span class="divider">|</span>
+              <span id="live-date" class="date">--- --</span>
+            </div>
+
+            <!-- Day / Night Pill Switch -->
+            <button id="theme-switch" class="theme-toggle" type="button" aria-label="Toggle Day and Night mode" title="Switch Day (Frosted Light) / Night (Obsidian Aurora)">
+              <span class="thumb" aria-hidden="true"></span>
+              <span class="icon icon-sun" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+              </span>
+              <span class="icon icon-moon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+
           <div class="cashier-chip" title="Active cashier on register">
             <span class="cashier-avatar" id="cashier-avatar">AR</span>
             <select id="cashier-select" class="cashier-select" aria-label="Select cashier"></select>
           </div>
-          <div class="clock-chip mono" id="live-clock">--:--:--</div>
-          <button class="icon-btn" id="theme-toggle-btn" title="Switch Blue-White Glass / Midnight Glass" aria-label="Toggle glass theme"></button>
         </div>
       </header>
 

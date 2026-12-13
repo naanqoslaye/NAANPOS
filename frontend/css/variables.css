@@ -1,29 +1,34 @@
-/* NAANPOS — Glassy Dashboard V24 Design Tokens & Blue/White Glassmorphism */
+/* NAANPOS — Glassy Dashboard V24: Day Mode (Frosted Light Glass) & Night Mode (Obsidian Aurora Glass) */
 
 :root {
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Signature Electric Azure & Sapphire Blue Accents */
+  /* Shared Brand & Chart Accents */
+  --accent-qr: #8b5cf6;
+  --accent-cash: #10b981;
+  --accent-card: #06b6d4;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Electric Azure & Sapphire Brand Palette */
   --brand-primary: #2563EB;
   --brand-primary-hover: #1D4ED8;
-  --brand-cyan: #0EA5E9;
-  --brand-indigo: #4F46E5;
-  --brand-primary-soft: rgba(37, 99, 235, 0.12);
+  --brand-cyan: #06b6d4;
+  --brand-indigo: #8b5cf6;
+  --brand-primary-soft: rgba(37, 99, 235, 0.13);
   --brand-gradient: linear-gradient(135deg, #38BDF8 0%, #2563EB 52%, #1D4ED8 100%);
-  --brand-gradient-vivid: linear-gradient(135deg, #60A5FA 0%, #2563EB 48%, #3B82F6 100%);
   --blue-glow: 0 10px 28px rgba(37, 99, 235, 0.34), 0 0 22px rgba(56, 189, 248, 0.28);
   --blue-glow-soft: 0 8px 26px rgba(37, 99, 235, 0.14), 0 0 14px rgba(59, 130, 246, 0.12);
 
   /* Semantic Colors */
-  --success: #059669;
-  --success-soft: rgba(16, 185, 129, 0.14);
-  --warning: #D97706;
-  --warning-soft: rgba(245, 158, 11, 0.15);
-  --danger: #E11D48;
-  --danger-soft: rgba(244, 63, 94, 0.14);
-  --info: #0284C7;
-  --info-soft: rgba(14, 165, 233, 0.14);
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.15);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.16);
+  --danger: #f43f5e;
+  --danger-soft: rgba(244, 63, 94, 0.15);
+  --info: #06b6d4;
+  --info-soft: rgba(6, 182, 212, 0.15);
 
   /* Radii & Motion */
   --radius-xs: 8px;
@@ -34,61 +39,82 @@
 
   --sidebar-width: 236px;
   --topbar-height: 66px;
-  --glass-blur: blur(22px) saturate(180%);
-  --transition-fast: 200ms cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-smooth: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  --glass-blur: blur(20px) saturate(180%);
+  --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Premium Blue & White Glassmorphism (Default) */
-[data-theme="light"] {
-  --bg-app: linear-gradient(135deg, #E8F2FF 0%, #F4F8FF 45%, #DCEBFF 100%);
-  --bg-sidebar: rgba(255, 255, 255, 0.66);
-  --bg-surface: rgba(255, 255, 255, 0.72);
-  --bg-surface-2: rgba(241, 247, 255, 0.74);
+/* DAY MODE (Frosted Light Glass) */
+[data-theme="day"] {
+  --bg-canvas: #eef4fc;
+  --glow-1: rgba(56, 189, 248, 0.18);
+  --glow-2: rgba(139, 92, 246, 0.15);
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-pill: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.08);
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --text-muted: #64748b;
+  --clock-icon: #0284c7;
+
+  --bg-sidebar: var(--glass-bg);
+  --bg-surface: var(--glass-bg);
+  --bg-surface-2: rgba(241, 247, 255, 0.78);
   --bg-surface-hover: rgba(255, 255, 255, 0.92);
-  --bg-input: rgba(255, 255, 255, 0.78);
-  --border-subtle: rgba(255, 255, 255, 0.85);
+  --bg-input: var(--glass-pill);
+  --border-subtle: var(--glass-border);
   --border-glass-edge: rgba(59, 130, 246, 0.18);
   --border-strong: rgba(37, 99, 235, 0.24);
-  --text-primary: #0F172A;
-  --text-secondary: #334155;
-  --text-muted: #64748B;
-  --shadow-sm: 0 6px 20px rgba(37, 99, 235, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  --shadow-md: 0 14px 36px rgba(37, 99, 235, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-sm: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-md: 0 18px 40px -10px rgba(37, 99, 235, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   --shadow-lg: 0 28px 68px rgba(15, 23, 42, 0.18), 0 0 36px rgba(59, 130, 246, 0.14);
-  --orb-1-color: rgba(59, 130, 246, 0.34);
-  --orb-2-color: rgba(56, 189, 248, 0.32);
-  --orb-3-color: rgba(99, 102, 241, 0.24);
-  --orb-4-color: rgba(147, 197, 253, 0.42);
+  --orb-1-color: rgba(56, 189, 248, 0.30);
+  --orb-2-color: rgba(139, 92, 246, 0.20);
+  --orb-3-color: rgba(59, 130, 246, 0.22);
+  --orb-4-color: rgba(147, 197, 253, 0.34);
 }
 
-/* Midnight Sapphire Glass (Optional Dark Glass Toggle) */
-[data-theme="dark"] {
-  --bg-app: linear-gradient(135deg, #050B18 0%, #0A162E 52%, #071126 100%);
-  --bg-sidebar: rgba(13, 25, 50, 0.62);
-  --bg-surface: rgba(16, 30, 58, 0.62);
-  --bg-surface-2: rgba(23, 42, 78, 0.64);
-  --bg-surface-hover: rgba(30, 56, 102, 0.72);
-  --bg-input: rgba(9, 18, 36, 0.72);
-  --border-subtle: rgba(147, 197, 253, 0.16);
-  --border-glass-edge: rgba(96, 165, 250, 0.22);
-  --border-strong: rgba(96, 165, 250, 0.34);
-  --text-primary: #F0F7FF;
-  --text-secondary: #CBD5E1;
-  --text-muted: #94A3B8;
-  --brand-primary: #3B82F6;
-  --brand-primary-hover: #60A5FA;
-  --brand-primary-soft: rgba(59, 130, 246, 0.2);
-  --success: #34D399;
-  --warning: #FBBF24;
-  --danger: #FB7185;
-  --shadow-sm: 0 8px 24px rgba(2, 6, 23, 0.38), inset 0 1px 0 rgba(191, 219, 254, 0.14);
-  --shadow-md: 0 16px 40px rgba(2, 6, 23, 0.52), 0 0 24px rgba(37, 99, 235, 0.16), inset 0 1px 0 rgba(191, 219, 254, 0.18);
-  --shadow-lg: 0 28px 72px rgba(2, 6, 23, 0.74), 0 0 40px rgba(59, 130, 246, 0.22);
-  --orb-1-color: rgba(37, 99, 235, 0.36);
-  --orb-2-color: rgba(14, 165, 233, 0.28);
-  --orb-3-color: rgba(79, 70, 229, 0.26);
-  --orb-4-color: rgba(56, 189, 248, 0.2);
+/* NIGHT MODE (Obsidian Aurora Glass) */
+[data-theme="night"] {
+  --bg-canvas: #070b14;
+  --glow-1: rgba(6, 182, 212, 0.16);
+  --glow-2: rgba(139, 92, 246, 0.16);
+  --glass-bg: rgba(17, 24, 39, 0.58);
+  --glass-pill: rgba(30, 41, 59, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.55);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #94a3b8;
+  --clock-icon: #22d3ee;
+
+  --brand-primary: #38bdf8;
+  --brand-primary-hover: #60a5fa;
+  --brand-primary-soft: rgba(56, 189, 248, 0.16);
+  --brand-gradient: linear-gradient(135deg, #22d3ee 0%, #3b82f6 52%, #8b5cf6 100%);
+  --blue-glow: 0 10px 28px rgba(56, 189, 248, 0.28), 0 0 22px rgba(139, 92, 246, 0.26);
+  --blue-glow-soft: 0 8px 24px rgba(6, 182, 212, 0.18), 0 0 16px rgba(139, 92, 246, 0.14);
+
+  --bg-sidebar: var(--glass-bg);
+  --bg-surface: var(--glass-bg);
+  --bg-surface-2: var(--glass-pill);
+  --bg-surface-hover: rgba(30, 41, 59, 0.82);
+  --bg-input: rgba(15, 23, 42, 0.72);
+  --border-subtle: var(--glass-border);
+  --border-glass-edge: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(56, 189, 248, 0.34);
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+  --info: #22d3ee;
+  --shadow-sm: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-md: 0 22px 46px -12px rgba(0, 0, 0, 0.65), 0 0 24px rgba(56, 189, 248, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --shadow-lg: 0 30px 76px rgba(0, 0, 0, 0.78), 0 0 42px rgba(139, 92, 246, 0.22);
+  --orb-1-color: rgba(6, 182, 212, 0.24);
+  --orb-2-color: rgba(139, 92, 246, 0.24);
+  --orb-3-color: rgba(37, 99, 235, 0.20);
+  --orb-4-color: rgba(34, 211, 238, 0.16);
 }
 
 *, *::before, *::after {
@@ -100,13 +126,26 @@ html, body {
   padding: 0;
   height: 100%;
   font-family: var(--font-sans);
-  background: var(--bg-app);
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 12% 18%, var(--glow-1), transparent 40%),
+    radial-gradient(circle at 88% 35%, var(--glow-2), transparent 42%);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
+  transition: background-color var(--transition), color var(--transition);
 }
 
-/* Ambient Floating Blue Light Orbs */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+/* Ambient Floating Aurora Light Orbs */
 .glass-ambient {
   position: fixed;
   inset: 0;
@@ -118,9 +157,10 @@ html, body {
 .glass-ambient .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(78px);
+  filter: blur(82px);
   opacity: 0.9;
   animation: orbFloat 18s ease-in-out infinite alternate;
+  transition: background var(--transition);
 }
 
 .glass-ambient .orb-1 {
@@ -180,7 +220,7 @@ button {
   background: none;
 }
 
-/* Sleek Blue-Tinted Glass Scrollbar */
+/* Sleek Glass Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -189,11 +229,11 @@ button {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(59, 130, 246, 0.28);
+  background: rgba(56, 189, 248, 0.28);
   border-radius: 99px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(37, 99, 235, 0.5);
+  background: rgba(56, 189, 248, 0.52);
 }
 
 /* Print Styles for Thermal Receipt */

@@ -261,7 +261,126 @@ kbd {
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Live Clock Pill (Time | Date) */
+.clock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--glass-pill);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.clock-pill .clock-svg {
+  width: 15px;
+  height: 15px;
+  color: var(--clock-icon);
+  flex-shrink: 0;
+}
+
+.clock-pill .time {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.clock-pill .divider {
+  opacity: 0.35;
+  color: var(--text-secondary);
+}
+
+.clock-pill .date {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Day / Night Pill Switch */
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 66px;
+  height: 36px;
+  padding: 4px 5px;
+  border-radius: 999px;
+  background: var(--glass-pill);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.theme-toggle:hover {
+  border-color: var(--brand-primary);
+  box-shadow: var(--blue-glow-soft);
+}
+
+.theme-toggle .thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+  transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+[data-theme="night"] .theme-toggle .thumb {
+  transform: translateX(30px);
+  background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+  box-shadow: 0 0 14px rgba(139, 92, 246, 0.62);
+}
+
+.theme-toggle .icon {
+  position: relative;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  transition: color var(--transition), opacity var(--transition);
+}
+
+.theme-toggle .icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+[data-theme="day"] .theme-toggle .icon-sun {
+  color: #ffffff;
+}
+
+[data-theme="day"] .theme-toggle .icon-moon {
+  color: #64748b;
+  opacity: 0.72;
+}
+
+[data-theme="night"] .theme-toggle .icon-sun {
+  color: #94a3b8;
+  opacity: 0.65;
+}
+
+[data-theme="night"] .theme-toggle .icon-moon {
+  color: #ffffff;
 }
 
 .cashier-chip {
@@ -308,9 +427,9 @@ kbd {
   color: #0F172A;
 }
 
-[data-theme="dark"] .cashier-select option {
-  background: #0F1D3A;
-  color: #F0F7FF;
+[data-theme="night"] .cashier-select option {
+  background: #0f172a;
+  color: #f8fafc;
 }
 
 .clock-chip {
@@ -651,7 +770,7 @@ kbd {
     padding: 8px;
     gap: 8px;
   }
-  .page-subtitle, .clock-chip {
+  .page-subtitle, .clock-pill .date, .clock-pill .divider {
     display: none;
   }
 }

@@ -2,7 +2,7 @@
 
 export const state = {
   route: "analytics",
-  theme: localStorage.getItem("naanpos_theme_v24") || "light",
+  theme: localStorage.getItem("glassy-theme") === "day" ? "day" : "night",
   apiOnline: false,
 
   // Data from Backend

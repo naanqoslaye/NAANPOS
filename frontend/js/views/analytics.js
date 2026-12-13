@@ -104,7 +104,13 @@ function buildRevenueSplineSvg(orders) {
 }
 
 function buildPaymentDonut(breakdown, totalRevenue) {
-  const palette = ["#2563EB", "#0EA5E9", "#6366F1", "#38BDF8"];
+  const methodColors = {
+    qr: "var(--accent-qr, #8b5cf6)",
+    cash: "var(--accent-cash, #10b981)",
+    card: "var(--accent-card, #06b6d4)",
+    split: "#3b82f6",
+  };
+  const fallbackPalette = ["#8b5cf6", "#10b981", "#06b6d4", "#3b82f6"];
   const items = breakdown && breakdown.length ? breakdown : [];
   const total = Math.max(0.01, items.reduce((s, x) => s + Number(x.total || 0), 0));
   const r = 64;
@@ -115,7 +121,8 @@ function buildPaymentDonut(breakdown, totalRevenue) {
     const frac = Number(it.total || 0) / total;
     const dash = Math.max(4, frac * circumference);
     const gap = Math.max(0, circumference - dash);
-    const color = palette[idx % palette.length];
+    const key = String(it.method || "").toLowerCase();
+    const color = methodColors[key] || fallbackPalette[idx % fallbackPalette.length];
     const seg = `<circle cx="85" cy="85" r="${r}" fill="none" stroke="${color}" stroke-width="18" stroke-dasharray="${dash.toFixed(1)} ${gap.toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}" stroke-linecap="round" transform="rotate(-90 85 85)" />`;
     offset += dash;
     return { seg, color, ...it, pct: Math.round(frac * 100) };
