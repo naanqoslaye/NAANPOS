@@ -521,8 +521,8 @@ kbd {
 /* Toasts */
 .toast-stack {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
+  top: 72px;
+  right: 22px;
   display: flex;
   flex-direction: column;
   gap: 10px;

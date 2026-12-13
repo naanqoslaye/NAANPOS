@@ -229,6 +229,10 @@
   vertical-align: middle;
 }
 
+.data-table td.mono {
+  white-space: nowrap;
+}
+
 .data-table tbody tr:last-child td {
   border-bottom: none;
 }
