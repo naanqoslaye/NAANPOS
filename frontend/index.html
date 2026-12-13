@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NAANPOS — Glassy POS &amp; Analytics Dashboard</title>
+  <title>NAANPOS — Glassy V24 POS &amp; Analytics Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -13,93 +13,113 @@
   <link rel="stylesheet" href="/css/views.css" />
 </head>
 <body>
-  <!-- Ambient Glowing Blue Mesh Orbs for Glassmorphism Depth -->
+  <!-- Ambient Aurora Light Orbs -->
   <div class="glass-ambient" aria-hidden="true">
     <span class="orb orb-1"></span>
     <span class="orb orb-2"></span>
     <span class="orb orb-3"></span>
-    <span class="orb orb-4"></span>
   </div>
 
   <div id="app" class="app-shell">
-    <!-- Floating Glass Navigation Rail -->
-    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
-      <div class="brand-header">
+    <!-- Slim Floating Glass Navigation Rail -->
+    <aside class="sidebar collapsed" id="sidebar" aria-label="Primary navigation">
+      <div class="brand-header" title="NAANPOS">
         <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="naanBlueGrad" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#38BDF8"/>
-                <stop offset="0.52" stop-color="#2563EB"/>
-                <stop offset="1" stop-color="#1D4ED8"/>
+              <linearGradient id="naanAuroraGrad" x1="2" y1="2" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#22D3EE"/>
+                <stop offset="0.52" stop-color="#3B82F6"/>
+                <stop offset="1" stop-color="#8B5CF6"/>
               </linearGradient>
             </defs>
-            <rect width="40" height="40" rx="12" fill="url(#naanBlueGrad)"/>
-            <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="11.25" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
-            <path d="M12 28V16.5C12 12.91 14.91 10 18.5 10H21.5C25.09 10 28 12.91 28 16.5V28" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M15.5 28V18.5C15.5 16.01 17.51 14 20 14C22.49 14 24.5 16.01 24.5 18.5V28" stroke="#E0F2FE" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
-            <circle cx="20" cy="21" r="2.3" fill="#FFFFFF"/>
+            <rect width="42" height="42" rx="13" fill="url(#naanAuroraGrad)"/>
+            <rect x="0.75" y="0.75" width="40.5" height="40.5" rx="12.25" stroke="rgba(255,255,255,0.42)" stroke-width="1.5"/>
+            <path d="M13 29.5V17.2C13 13.5 16 10.5 19.7 10.5H22.3C26 10.5 29 13.5 29 17.2V29.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M16.6 29.5V19.3C16.6 16.8 18.6 14.8 21 14.8C23.4 14.8 25.4 16.8 25.4 19.3V29.5" stroke="#E0F2FE" stroke-width="2.2" stroke-linecap="round" opacity="0.92"/>
+            <circle cx="21" cy="22" r="2.2" fill="#FFFFFF"/>
           </svg>
         </div>
         <div class="brand-text">
           <span class="brand-name" id="sidebar-store-name">NAANPOS</span>
-          <span class="brand-sub" id="sidebar-store-sub">Glassy POS Suite</span>
+          <span class="brand-sub" id="sidebar-store-sub">Glassy V24 POS</span>
         </div>
       </div>
 
       <nav class="nav-menu" id="nav-menu"></nav>
 
-      <div class="sidebar-footer">
-        <div class="api-pill" id="api-status-pill" title="Backend API status">
-          <span class="status-dot"></span>
-          <span class="api-label">Connecting...</span>
-        </div>
-        <div class="shortcut-bar">
-          <span><kbd>F2</kbd> Search</span>
-          <span><kbd>F4</kbd> Pay</span>
-        </div>
-      </div>
+      <div class="sidebar-bottom" id="sidebar-bottom"></div>
     </aside>
 
     <!-- Main Workspace -->
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <h1 class="page-title" id="page-title">POS Register</h1>
-          <span class="page-subtitle" id="page-subtitle">Fast checkout &amp; live table service</span>
+          <div class="title-live-row">
+            <h1 class="page-title" id="page-title">Dashboard</h1>
+            <span class="live-status-pill online" id="api-status-pill" title="Backend API live telemetry status">
+              <span class="live-dot"></span>
+              <span class="api-label">LIVE</span>
+            </span>
+          </div>
+          <span class="page-subtitle" id="page-subtitle">Glassy V24 executive analytics &amp; live sales telemetry</span>
         </div>
-        <div class="topbar-right">
-          <div class="header-controls">
-            <!-- Live Clock Pill -->
-            <div class="clock-pill" aria-live="polite" title="Live local time and date">
-              <svg class="clock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="9"/>
-                <polyline points="12 7 12 12 15.5 14"/>
-              </svg>
-              <span id="live-time" class="time">--:-- --</span>
-              <span class="divider">|</span>
-              <span id="live-date" class="date">--- --</span>
-            </div>
 
-            <!-- Day / Night Pill Switch -->
-            <button id="theme-switch" class="theme-toggle" type="button" aria-label="Toggle Day and Night mode" title="Switch Day (Frosted Light) / Night (Obsidian Aurora)">
-              <span class="thumb" aria-hidden="true"></span>
-              <span class="icon icon-sun" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="4"/>
-                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-                </svg>
-              </span>
-              <span class="icon icon-moon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-                </svg>
-              </span>
-            </button>
+        <div class="topbar-right">
+          <!-- Live Clock Pill -->
+          <div class="clock-pill" aria-live="polite" title="Live local time and date">
+            <svg class="clock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <polyline points="12 7 12 12 15.5 14"/>
+            </svg>
+            <span id="live-time" class="time">--:-- --</span>
+            <span class="divider">|</span>
+            <span id="live-date" class="date">--- --</span>
           </div>
 
+          <!-- Day / Night Pill Switch -->
+          <button id="theme-switch" class="theme-toggle" type="button" aria-label="Toggle Day and Night mode" title="Switch Day (Frosted Light) / Night (Obsidian Aurora)">
+            <span class="thumb" aria-hidden="true"></span>
+            <span class="icon icon-sun" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+            </span>
+            <span class="icon icon-moon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+              </svg>
+            </span>
+          </button>
+
+          <!-- Global Glass Search -->
+          <div class="header-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input id="global-search-input" type="text" placeholder="Search..." autocomplete="off" aria-label="Search menu or orders" />
+          </div>
+
+          <!-- Notification Bell -->
+          <div class="notif-wrap">
+            <button class="notif-btn" id="notif-bell-btn" type="button" aria-label="Notifications" title="Kitchen & Stock Alerts">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+              </svg>
+              <span class="notif-dot hidden" id="notif-dot"></span>
+            </button>
+            <div class="notif-popover hidden" id="notif-popover"></div>
+          </div>
+
+          <!-- Active Cashier Pill -->
           <div class="cashier-chip" title="Active cashier on register">
-            <span class="cashier-avatar" id="cashier-avatar">AR</span>
+            <span class="cashier-avatar-wrap">
+              <span class="cashier-avatar" id="cashier-avatar">ZM</span>
+              <span class="avatar-online-dot" aria-hidden="true"></span>
+            </span>
             <select id="cashier-select" class="cashier-select" aria-label="Select cashier"></select>
           </div>
         </div>
@@ -112,7 +132,7 @@
   <!-- Modal Portal -->
   <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
 
-  <!-- Printable Receipt Area (shown only during window.print()) -->
+  <!-- Printable Receipt Area -->
   <div id="print-receipt-root" class="print-only"></div>
 
   <!-- Toast Notifications -->
